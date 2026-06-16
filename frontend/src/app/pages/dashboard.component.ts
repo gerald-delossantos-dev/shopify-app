@@ -1,0 +1,12 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ApiService } from '../core/api.service';
+@Component({ standalone: true, imports: [CommonModule, FormsModule], template: `
+<section class="toolbar"><input placeholder="Search orders, products, customers..." [(ngModel)]="search"/><button class="date">📅 May 20 – May 26, 2024</button></section>
+<section *ngIf="data" class="grid cards"><div class="metric" *ngFor="let m of data.metrics"><span class="blob"></span><div class="icon">{{m.icon}}</div><small>{{m.label}}</small><h1>{{m.value}}</h1><p [class.down]="m.trend<0">{{m.trend>0?'▲':'▼'}} {{m.trend}}% vs last week</p></div></section>
+<section *ngIf="data" class="grid main-grid"><div class="panel chart"><div class="panel-head"><h3>⌁ Sales Performance</h3><button>This Week⌄</button></div><svg viewBox="0 0 700 260"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3cff" stop-opacity=".35"/><stop offset="1" stop-color="#7c3cff" stop-opacity="0"/></linearGradient></defs><polyline fill="none" stroke="#7c3cff" stroke-width="4" points="25,185 130,140 235,148 340,72 445,130 550,120 665,165"/><polygon fill="url(#g)" points="25,185 130,140 235,148 340,72 445,130 550,120 665,165 665,235 25,235"/><g *ngFor="let x of [25,130,235,340,445,550,665]"><circle [attr.cx]="x" cy="140" r="0"/></g></svg></div>
+<div class="panel"><div class="panel-head"><h3>◇ Top Selling Products</h3><a>View all</a></div><div class="product" *ngFor="let p of data.topProducts"><img [src]="p.imageUrl"><span>{{p.name}}</span><b>{{p.sales | currency}}</b><em>▲ {{p.growth}}%</em></div></div>
+<div class="panel"><div class="panel-head"><h3>▣ Recent Orders</h3><a>View all</a></div><table><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr><tr *ngFor="let o of data.recentOrders"><td>#{{o.orderNumber}}</td><td>{{o.customerName}}</td><td>{{o.createdAt | date}}</td><td>{{o.total | currency}}</td><td><span class="pill">{{o.status}}</span></td></tr></table></div>
+<div class="panel"><div class="panel-head"><h3>♙ Activity Feed</h3><a>View all</a></div><div class="activity" *ngFor="let a of data.activities"><i>{{a.icon}}</i><div><b>{{a.title}}</b><small>{{a.timeAgo}}</small></div></div></div></section>`})
+export class DashboardComponent implements OnInit { data:any; search=''; constructor(private api:ApiService){} ngOnInit(){ this.api.dashboard().subscribe(x=>this.data=x); }}

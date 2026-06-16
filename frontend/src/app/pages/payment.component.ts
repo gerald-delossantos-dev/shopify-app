@@ -1,0 +1,3 @@
+import { Component } from '@angular/core'; import { ApiService } from '../core/api.service';
+@Component({standalone:true,template:`<section class="subscribe"><div class="plan"><h1>NovaBoost Premium</h1><p>Unlock automations, advanced reporting, and priority support.</p><h2>$29/mo</h2><ul><li>Advanced sales insights</li><li>Premium automations</li><li>Priority support</li></ul><button class="primary" (click)="pay()">Pay with PayPal Sandbox</button></div></section>`})
+export class PaymentComponent{constructor(private api:ApiService){} pay(){this.api.createPayment().subscribe(r=>{ if(r.approvalUrl) location.href=r.approvalUrl; else location.href='/payment-success?token=demo';});}}

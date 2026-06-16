@@ -1,0 +1,1 @@
+using NovaBoost.Api.Models; namespace NovaBoost.Api.Repositories; public interface IRepository<T> where T:Entity{Task<List<T>> GetAllAsync();Task<T?> GetAsync(int id);Task<T> AddAsync(T e);Task<T?> UpdateAsync(int id,T e);Task<bool> DeleteAsync(int id);}

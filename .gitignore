@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.angular/
+coverage/
+bin/
+obj/
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.env
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+*.log

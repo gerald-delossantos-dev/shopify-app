@@ -1,0 +1,3 @@
+import { Component } from '@angular/core'; import { ActivatedRoute } from '@angular/router'; import { ApiService } from '../core/api.service';
+@Component({standalone:true,template:`<section class="subscribe"><div class="plan"><h1>{{ok?'Payment Successful':'Payment Cancelled'}}</h1><p>{{message}}</p><a href="/">Back to dashboard</a></div></section>`})
+export class PaymentResultComponent{ok=false; message=''; constructor(route:ActivatedRoute, api:ApiService){this.ok=route.snapshot.data['status']==='success'; const token=route.snapshot.queryParamMap.get('token')||'demo'; if(this.ok) api.capturePayment(token).subscribe(()=>this.message='Your premium subscription is now active.'); else this.message='No charge was made.';}}

@@ -1,0 +1,1 @@
+namespace NovaBoost.Tests; public class SmokeTests { [Xunit.Fact] public void Sample_Test_Passes() => Xunit.Assert.True(true); }

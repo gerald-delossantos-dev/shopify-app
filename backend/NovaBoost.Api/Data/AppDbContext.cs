@@ -1,0 +1,3 @@
+using Microsoft.EntityFrameworkCore; using NovaBoost.Api.Models;
+namespace NovaBoost.Api.Data;
+public class AppDbContext(DbContextOptions<AppDbContext> options):DbContext(options){ public DbSet<Store> Stores=>Set<Store>(); public DbSet<Product> Products=>Set<Product>(); public DbSet<Customer> Customers=>Set<Customer>(); public DbSet<Order> Orders=>Set<Order>(); public DbSet<Discount> Discounts=>Set<Discount>(); public DbSet<Automation> Automations=>Set<Automation>(); public DbSet<Activity> Activities=>Set<Activity>(); public DbSet<Payment> Payments=>Set<Payment>(); public DbSet<AppUser> Users=>Set<AppUser>(); protected override void OnModelCreating(ModelBuilder b){foreach(var e in b.Model.GetEntityTypes()) e.SetTableName(e.GetTableName()!.ToLowerInvariant());}}

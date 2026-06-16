@@ -1,0 +1,1 @@
+using Microsoft.AspNetCore.Mvc; using NovaBoost.Api.Services; namespace NovaBoost.Api.Controllers; [ApiController][Route("api/[controller]")] public class DashboardController(DashboardService svc):ControllerBase{[HttpGet] public async Task<IActionResult> Get()=>Ok(await svc.GetAsync());}
